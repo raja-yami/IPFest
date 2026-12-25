@@ -1,6 +1,6 @@
 # Appendix 3. Data filtering and worked example
 
-Source: Volve field data set (Equinor, 2018), five wells, daily production data. Numbers come from `results/abstract_tables.md`.
+Source: Volve field data set (Equinor, 2018), five wells, daily production data.
 
 **Table A3.1. Data filtering, 15,634 to 7,334 well-days (13 Feb 2008 to 16 Sep 2016)**
 
@@ -15,7 +15,7 @@ Source: Volve field data set (Equinor, 2018), five wells, daily production data.
 
 **Table A3.2. Worked example, well F-14, tested 27 May 2010, estimated 28 June 2010**
 
-Physics rate: q̂ = q_test × (C_t / C_test) × √(ΔP_t / ΔP_test)
+Physics rate: q̂ = qₜₑₛₜ × (Cₜ / Cₜₑₛₜ) × √(ΔPₜ / ΔPₜₑₛₜ)
 
 | Quantity | Test day (27 May 2010) | Estimate day (28 June 2010) |
 | --- | --- | --- |
@@ -29,3 +29,5 @@ Physics rate: q̂ = q_test × (C_t / C_test) × √(ΔP_t / ΔP_test)
 | Actual oil rate | 2,380.72 Sm³/d |
 | Error of physics estimate | 11.75% |
 | Error if the tested rate is held constant | 15.73% |
+
+Note: Computed using full unrounded input precision (using rounded table values yields 2,660.47 Sm³/d).

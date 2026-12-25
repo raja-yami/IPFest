@@ -20,8 +20,8 @@ $$
 \hat{q} = q_{test} \times \frac{C_t}{C_{test}} \times \sqrt{\frac{\Delta P_t}{\Delta P_{test}}}
 $$
 
-2. **ML uncertainty.** A Gaussian Process (GP), trained only on past tests, learns the gap between physics and measured rates and returns its uncertainty $\sigma$.
-3. **Risk score.** Accumulate the doubtful volume since the last test, using the GP-corrected rate $\hat{q}_{GP}$:
+2. **ML uncertainty.** A Gaussian Process (GP), trained only on past tests, learns the gap between physics and measured rates and returns uncertainty $\sigma$.
+3. **Risk score.** Accumulate doubtful volume since the last test, using the GP-corrected rate $\hat{q}_{GP}$:
 
 $$
 R = \sum \sigma \times \hat{q}_{GP}
@@ -30,9 +30,9 @@ $$
 4. **Selection.** Test the well with the highest $R$.
 5. **Update.** Reset that well's score and retrain the GP.
 
-For now, $\hat{q}_{GP}$ only feeds the risk score. It will replace the physics rate as our estimate only if it lowers backtest error.
+For now, $\hat{q}_{GP}$ only feeds the risk score; it will replace the physics rate only if it lowers backtest error.
 
-We compare against two benchmarks: the common workflow, and a simple rule without ML that uses the physics rate and tests the well with the highest rate × days since its last test. The data are 7,334 quality-filtered well-days from 2008 to 2016 (Appendix 3).
+We compare against the common workflow and a simple rule without ML, which uses the physics rate and tests the well with the highest rate × days since its last test. The data are 7,334 quality-filtered well-days from 2008 to 2016 (Appendix 3).
 
 ## Expected Results and Preliminary Findings
 
@@ -57,6 +57,8 @@ Virtual flow metering and automated test scheduling already exist separately; Ex
 **Appendix 1. Five-step daily workflow**
 
 ![Five-step daily workflow](appendix1_pipeline.png)
+
+The GP rate correction is currently switched off: $\hat{q}_{GP}$ is used only to compute the risk score, and the reported rate remains the physics rate.
 
 **Appendix 2. Oil-rate error of each method at four test intervals**
 
