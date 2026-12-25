@@ -10,7 +10,7 @@ In many oilfields, wells share a few test separators, so each is tested only occ
 
 ## Current Workflow & Proposed ML Approach
 
-The common workflow tests wells in a fixed rotation and holds each oil rate constant until the next test. It ignores daily choke and pressure data and gives every well equal priority.
+The common workflow tests wells in fixed rotation and holds each oil rate constant until the next test, ignoring daily choke and pressure data while giving every well equal priority.
 
 We propose a five-step daily loop (Appendix 1):
 
@@ -20,19 +20,21 @@ $$
 \hat{q} = q_{test} \times \frac{C_t}{C_{test}} \times \sqrt{\frac{\Delta P_t}{\Delta P_{test}}}
 $$
 
-2. **ML uncertainty.** A Gaussian Process (GP), trained only on past tests, learns the gap between physics and measured rates and returns uncertainty $\sigma$, with GP uncertainty calibration (e.g., 90% interval coverage) as a hypothesis to be tested.
-3. **Risk score.** Accumulate doubtful volume since the last test, using the GP-corrected rate $\hat{q}_{GP}$:
+2. **ML uncertainty.** A Gaussian Process (GP), trained only on past tests, learns the physics-to-measured gap and returns uncertainty $\sigma$, with GP calibration (90% interval coverage) as a hypothesis to test.
+
+3. **Risk score.** Accumulate doubtful volume since the last test using the GP-corrected rate $\hat{q}_{GP}$:
 
 $$
 R = \sum \sigma \times \hat{q}_{GP}
 $$
 
-4. **Selection.** Test the well with the highest $R$.
+4. **Selection.** Test the well with highest $R$.
+
 5. **Update.** Reset that well's score and retrain the GP.
 
-For now, $\hat{q}_{GP}$ only feeds the risk score; it will replace the physics rate only if it lowers backtest error.
+Currently, $\hat{q}_{GP}$ only feeds the risk score and replaces the physics rate only if it lowers backtest error.
 
-We compare against the common workflow and a simple rule without ML, which uses the physics rate and tests the well with the highest rate × days since its last test. The data are 7,334 quality-filtered well-days from 2008 to 2016 (Appendix 3).
+We benchmark against the common workflow and a simple rule (physics rate; highest rate × days since last test). Data cover 7,334 quality-filtered well-days from 2008 to 2016 (Appendix 3).
 
 ## Expected Results and Preliminary Findings
 
@@ -48,7 +50,7 @@ The expected product is a daily ranked list showing each well's estimated rate, 
 
 ## Innovation and Impact
 
-Virtual flow metering and automated test scheduling already exist separately; ExxonMobil schedules tests across more than 2,300 Permian wells (Karantinos et al., 2025). We connect them: the model's own uncertainty decides which well to test next. This addresses a known research need: quantifying uncertainty in virtual flow metering (Bikmukhametov & Jäschke, 2020). Engineers get a ranked daily test list and can override it. Operational impact is currently qualitative: translating error gaps into Sm³/d is left for future work. The design is modular: for wells with ESPs or rod pumps, a pump model replaces Step 1 while Steps 2–5 remain unchanged.
+Virtual flow metering and automated test scheduling already exist separately; ExxonMobil schedules tests across over 2,300 Permian wells (Karantinos et al., 2025). We connect them: model uncertainty decides which well to test next, addressing a known need to quantify uncertainty in virtual flow metering (Bikmukhametov & Jäschke, 2020). Engineers receive a ranked daily test list and can override it. Impact is currently qualitative; translating error gaps into Sm³/d is future work. The design is modular: for ESP or rod-pump wells, a pump model replaces Step 1 while Steps 2–5 stay unchanged.
 
 ---
 
