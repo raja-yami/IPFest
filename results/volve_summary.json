@@ -1,0 +1,270 @@
+{
+  "source_file": "D:\\Competition\\IPFest\\data\\raw\\Volve production data.xlsx",
+  "sheet": "Daily Production Data",
+  "file_size_mb": 2.23,
+  "raw_rows": 15634,
+  "raw_columns": 24,
+  "raw_date_min": "2007-09-01",
+  "raw_date_max": "2016-12-01",
+  "filter_steps": {
+    "raw": 15634,
+    "flow_kind_production": 9161,
+    "on_stream_hrs_ge_20": 7459,
+    "drop_f5": 7339,
+    "drop_nan_required_cols": 7336,
+    "drop_non_positive_physics_cols": 7334
+  },
+  "n_clean_rows": 7334,
+  "n_wells": 5,
+  "clean_date_min": "2008-02-13",
+  "clean_date_max": "2016-09-16",
+  "dropped_rows": {
+    "nan_required_cols_count": 3,
+    "nan_required_cols": [
+      {
+        "well": "15/9-F-11",
+        "date": "2013-07-26",
+        "reason": "NaN in required columns",
+        "missing_columns": [
+          "DP_CHOKE_SIZE",
+          "AVG_WHP_P",
+          "AVG_WHT_P"
+        ]
+      },
+      {
+        "well": "15/9-F-11",
+        "date": "2013-07-27",
+        "reason": "NaN in required columns",
+        "missing_columns": [
+          "DP_CHOKE_SIZE",
+          "AVG_WHP_P",
+          "AVG_WHT_P"
+        ]
+      },
+      {
+        "well": "15/9-F-11",
+        "date": "2013-07-30",
+        "reason": "NaN in required columns",
+        "missing_columns": [
+          "DP_CHOKE_SIZE",
+          "AVG_WHP_P",
+          "AVG_WHT_P"
+        ]
+      }
+    ],
+    "non_positive_physics_cols_count": 2,
+    "non_positive_physics_cols": [
+      {
+        "well": "15/9-F-12",
+        "date": "2008-06-03",
+        "reason": "Non-positive value (<= 0)",
+        "columns": {
+          "AVG_WHP_P": 0.0
+        }
+      },
+      {
+        "well": "15/9-F-14",
+        "date": "2009-09-05",
+        "reason": "Non-positive value (<= 0)",
+        "columns": {
+          "AVG_WHP_P": 0.0
+        }
+      }
+    ]
+  },
+  "reconciliation_with_reference_7249": {
+    "reference_rows": 7249,
+    "reference_wells": 5,
+    "after_drop_f5_rows": 7339,
+    "after_drop_f5_delta": 90,
+    "final_clean_rows": 7334,
+    "final_clean_delta": 85,
+    "rows_with_dp_between_0_and_0p5_bar": 83,
+    "rows_with_negative_bore_wat_vol": 2,
+    "rows_with_both": 0,
+    "negative_bore_wat_vol_records": [
+      {
+        "well": "15/9-F-12",
+        "date": "2008-04-23",
+        "bore_wat_vol": -14.19
+      },
+      {
+        "well": "15/9-F-14",
+        "date": "2009-03-03",
+        "bore_wat_vol": -0.95
+      }
+    ],
+    "clean_minus_dp_lt_0p5_minus_neg_wat": 7249,
+    "note": "Aturan filter terkunci mempertahankan baris 0 < DP_CHOKE_SIZE < 0.5 bar (83 baris) dan men-clip BORE_WAT_VOL negatif menjadi 0 (2 baris) pada q_wat agar tidak menghapus data minyak valid secara sewenang-wenang. 7.334 - 83 - 2 = 7.249 tepat."
+  },
+  "missing_values": {
+    "before_filter_raw": {
+      "DATEPRD": 0,
+      "NPD_WELL_BORE_NAME": 0,
+      "FLOW_KIND": 0,
+      "ON_STREAM_HRS": 285,
+      "AVG_CHOKE_SIZE_P": 6715,
+      "DP_CHOKE_SIZE": 294,
+      "AVG_WHP_P": 6479,
+      "AVG_WHT_P": 6488,
+      "BORE_OIL_VOL": 6473,
+      "BORE_WAT_VOL": 6473,
+      "BORE_GAS_VOL": 6473
+    },
+    "after_well_filter_7339": {
+      "DATEPRD": 0,
+      "NPD_WELL_BORE_NAME": 0,
+      "FLOW_KIND": 0,
+      "ON_STREAM_HRS": 0,
+      "AVG_CHOKE_SIZE_P": 0,
+      "DP_CHOKE_SIZE": 3,
+      "AVG_WHP_P": 3,
+      "AVG_WHT_P": 3,
+      "BORE_OIL_VOL": 0,
+      "BORE_WAT_VOL": 0,
+      "BORE_GAS_VOL": 0
+    },
+    "after_clean_7334": {
+      "DATEPRD": 0,
+      "NPD_WELL_BORE_NAME": 0,
+      "FLOW_KIND": 0,
+      "ON_STREAM_HRS": 0,
+      "AVG_CHOKE_SIZE_P": 0,
+      "DP_CHOKE_SIZE": 0,
+      "AVG_WHP_P": 0,
+      "AVG_WHT_P": 0,
+      "BORE_OIL_VOL": 0,
+      "BORE_WAT_VOL": 0,
+      "BORE_GAS_VOL": 0
+    }
+  },
+  "per_well": {
+    "15/9-F-12": {
+      "n_rows": 2634,
+      "date_min": "2008-02-13",
+      "date_max": "2016-08-12",
+      "q_oil_mean": 1692.8,
+      "q_oil_median": 830.93,
+      "water_cut_mean": 0.5936,
+      "choke_mean_pct": 75.63,
+      "dp_mean_bar": 17.12,
+      "whp_mean_bar": 47.31
+    },
+    "15/9-F-14": {
+      "n_rows": 2529,
+      "date_min": "2008-07-13",
+      "date_max": "2016-07-12",
+      "q_oil_mean": 1506.76,
+      "q_oil_median": 1061.33,
+      "water_cut_mean": 0.6558,
+      "choke_mean_pct": 75.45,
+      "dp_mean_bar": 13.2,
+      "whp_mean_bar": 43.28
+    },
+    "15/9-F-11": {
+      "n_rows": 1054,
+      "date_min": "2013-07-25",
+      "date_max": "2016-09-16",
+      "q_oil_mean": 1063.17,
+      "q_oil_median": 1109.35,
+      "water_cut_mean": 0.3937,
+      "choke_mean_pct": 39.35,
+      "dp_mean_bar": 23.3,
+      "whp_mean_bar": 50.96
+    },
+    "15/9-F-15 D": {
+      "n_rows": 717,
+      "date_min": "2014-01-16",
+      "date_max": "2016-07-05",
+      "q_oil_mean": 199.63,
+      "q_oil_median": 192.99,
+      "water_cut_mean": 0.1932,
+      "choke_mean_pct": 12.57,
+      "dp_mean_bar": 9.29,
+      "whp_mean_bar": 35.67
+    },
+    "15/9-F-1 C": {
+      "n_rows": 400,
+      "date_min": "2014-04-22",
+      "date_max": "2016-04-06",
+      "q_oil_mean": 435.58,
+      "q_oil_median": 356.57,
+      "water_cut_mean": 0.5043,
+      "choke_mean_pct": 52.14,
+      "dp_mean_bar": 17.14,
+      "whp_mean_bar": 42.84
+    }
+  },
+  "descriptive_stats": {
+    "q_oil": {
+      "min": 32.67,
+      "median": 825.36,
+      "mean": 1323.6119,
+      "p95": 4535.591,
+      "max": 5901.84
+    },
+    "q_wat": {
+      "min": 0.0,
+      "median": 2049.7617,
+      "mean": 2024.5157,
+      "p95": 4752.207,
+      "max": 8019.74
+    },
+    "q_liq": {
+      "min": 72.79,
+      "median": 3624.23,
+      "mean": 3348.1276,
+      "p95": 5766.745,
+      "max": 13065.46
+    },
+    "AVG_CHOKE_SIZE_P": {
+      "min": 0.756,
+      "median": 61.3138,
+      "mean": 62.9104,
+      "p95": 100.0,
+      "max": 100.0
+    },
+    "DP_CHOKE_SIZE": {
+      "min": 0.2554,
+      "median": 8.7524,
+      "mean": 15.8921,
+      "p95": 53.2005,
+      "max": 89.6201
+    },
+    "AVG_WHP_P": {
+      "min": 1.0297,
+      "median": 38.1021,
+      "mean": 45.0647,
+      "p95": 83.9122,
+      "max": 120.8886
+    },
+    "AVG_WHT_P": {
+      "min": 16.9001,
+      "median": 82.8094,
+      "mean": 77.0779,
+      "p95": 91.4434,
+      "max": 93.5096
+    },
+    "ON_STREAM_HRS": {
+      "min": 20.0,
+      "median": 24.0,
+      "mean": 23.9177,
+      "p95": 24.0,
+      "max": 25.0
+    }
+  },
+  "f14_choke_example_check": {
+    "well": "15/9-F-14",
+    "test_date": "2010-05-27",
+    "pred_date": "2010-06-28",
+    "q_test_sm3d": 2755.1,
+    "choke_test_pct": 71.18,
+    "dp_test_bar": 13.18,
+    "choke_pred_pct": 59.6,
+    "dp_pred_bar": 17.53,
+    "q_fis_sm3d": 2660.57,
+    "q_true_sm3d": 2380.72,
+    "err_fis_pct": 11.75,
+    "err_const_pct": 15.73
+  }
+}

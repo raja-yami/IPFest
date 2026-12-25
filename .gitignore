@@ -1,0 +1,31 @@
+# Raw and external datasets (never commit large raw files)
+data/raw/
+data/external/
+wellbywell/
+
+# Common tabular/archive/binary data formats
+*.xlsx
+*.xls
+*.csv
+*.parquet
+*.zip
+*.rar
+*.7z
+*.tar.gz
+*.pkl
+*.h5
+
+# Optional: uncomment to version tiny summary tables
+# !results/*.csv
+
+# Python / Jupyter / Virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS metadata
+.DS_Store
+Thumbs.db
