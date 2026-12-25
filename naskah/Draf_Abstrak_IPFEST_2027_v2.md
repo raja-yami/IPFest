@@ -20,7 +20,7 @@ $$
 \hat{q} = q_{test} \times \frac{C_t}{C_{test}} \times \sqrt{\frac{\Delta P_t}{\Delta P_{test}}}
 $$
 
-2. **ML uncertainty.** A Gaussian Process (GP), trained only on past tests, learns the gap between physics and measured rates and returns uncertainty $\sigma$.
+2. **ML uncertainty.** A Gaussian Process (GP), trained only on past tests, learns the gap between physics and measured rates and returns uncertainty $\sigma$, with GP uncertainty calibration (e.g., 90% interval coverage) as a hypothesis to be tested.
 3. **Risk score.** Accumulate doubtful volume since the last test, using the GP-corrected rate $\hat{q}_{GP}$:
 
 $$
@@ -42,13 +42,13 @@ We replayed Volve's history as if only one well could be tested every 6, 12, 20,
 - **Simple rule, no ML:** 7.94, 10.49, 12.68, and 16.09%, a 16–20% relative reduction.
 - **ML-guided selection:** 7.81, 10.32, 13.33, and 16.01%, a 14–22% relative reduction.
 
-Most of the gain therefore comes from physics. ML-guided selection does not yet beat the simple rule: its small leads are not consistent when the first test day shifts. Replacing the physics rate with the GP-corrected rate raised error by 7–19%, so we keep the physics rate.
+Both reduce error by 14–22% versus the common workflow; ML-guided selection performs on par with the simple rule, so most gains come from physics scaling; results cover five Volve wells without leave-one-well-out or cross-field validation, so generalization is unproven. ML's small leads are not consistent when the first test day shifts. Replacing the physics rate with the GP-corrected rate raised error by 7–19%, so we keep the physics rate.
 
-The expected product is a daily ranked list showing each well's estimated rate, uncertainty, and test priority. Our next goal is to make ML clearly outperform the simple rule by learning nonlinear choke behavior from more wells. Because five wells cannot prove scalability, we will validate on ManyWells, an open dataset of 2,000 simulated wells (Grimstad et al., 2026).
+The expected product is a daily ranked list showing each well's estimated rate, uncertainty, and test priority. Our next goal is to make ML clearly outperform the simple rule by learning nonlinear choke behavior from more wells. We plan to test scalability on ManyWells, an open dataset of 2,000 simulated wells (Grimstad et al., 2026).
 
 ## Innovation and Impact
 
-Virtual flow metering and automated test scheduling already exist separately; ExxonMobil, for example, schedules tests across more than 2,300 Permian wells (Karantinos et al., 2025). We connect them: the model's own uncertainty decides which well to test next. This also addresses a known research need, quantifying uncertainty in virtual flow metering (Bikmukhametov & Jäschke, 2020). Engineers receive a ranked test list every morning and can override it. The design is modular: for wells with ESPs or rod pumps, a pump model replaces Step 1 while Steps 2–5 remain unchanged.
+Virtual flow metering and automated test scheduling already exist separately; ExxonMobil schedules tests across more than 2,300 Permian wells (Karantinos et al., 2025). We connect them: the model's own uncertainty decides which well to test next. This addresses a known research need: quantifying uncertainty in virtual flow metering (Bikmukhametov & Jäschke, 2020). Engineers get a ranked daily test list and can override it. Operational impact is currently qualitative: translating error gaps into Sm³/d is left for future work. The design is modular: for wells with ESPs or rod pumps, a pump model replaces Step 1 while Steps 2–5 remain unchanged.
 
 ---
 
